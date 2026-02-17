@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricci Francoise Dubouzet | Portfolio</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation Library CDN -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --pastel-pink: #FFD6E0;
+            --pastel-purple: #E8D5E8;
+            --pastel-blue: #C5DEF5;
+            --pastel-mint: #C9E4DE;
+            --pastel-peach: #FFECD2;
+            --pastel-lavender: #E6E6FA;
+            --dark-text: #2D3436;
+            --light-text: #636E72;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--dark-text) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-text) !important;
+            margin: 0 10px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-purple));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--pastel-peach) 0%, var(--pastel-pink) 50%, var(--pastel-lavender) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--pastel-blue);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            opacity: 0.5;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--pastel-mint);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+            opacity: 0.5;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--light-text);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--dark-text);
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 214, 224, 0.5);
+            color: var(--dark-text);
+        }
+
+        .btn-secondary-custom {
+            background: transparent;
+            border: 2px solid var(--dark-text);
+            padding: 13px 38px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--dark-text);
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 15px;
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--dark-text);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            bottom: -10px;
+            left: 0;
+            background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-purple));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            margin-bottom: 50px;
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(180deg, var(--white) 0%, var(--pastel-lavender) 100%);
+        }
+
+        .about-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--pastel-blue), var(--pastel-mint));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+        }
+
+        /* Experience Section */
+        .experience-section {
+            background: var(--white);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: linear-gradient(180deg, var(--pastel-pink), var(--pastel-purple), var(--pastel-blue));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 40px;
+            padding-left: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            background: var(--white);
+            border: 3px solid var(--pastel-pink);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--pastel-pink);
+            transform: scale(1.3);
+        }
+
+        .timeline-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--pastel-pink);
+            transition: all 0.4s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--pastel-peach), var(--pastel-pink));
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .timeline-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .timeline-company {
+            color: var(--light-text);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .timeline-company i {
+            margin-right: 5px;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background: linear-gradient(180deg, var(--pastel-mint) 0%, var(--pastel-blue) 100%);
+        }
+
+        .skill-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+
+        .skill-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--dark-text);
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card:hover .skill-icon {
+            transform: scale(1.1) rotate(-10deg);
+        }
+
+        .skill-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Education Section */
+        .education-section {
+            background: var(--white);
+        }
+
+        .education-card {
+            background: linear-gradient(135deg, var(--pastel-lavender), var(--pastel-blue));
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .education-card:hover {
+            transform: scale(1.03);
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            top: -30px;
+            right: -30px;
+        }
+
+        .education-year {
+            display: inline-block;
+            background: var(--white);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .education-degree {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .education-school {
+            color: var(--light-text);
+            margin-bottom: 15px;
+        }
+
+        .education-award {
+            background: var(--white);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .education-award i {
+            color: #FFD700;
+            margin-right: 8px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--pastel-peach) 0%, var(--pastel-pink) 100%);
+        }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--pastel-pink);
+            box-shadow: 0 0 0 3px rgba(255, 214, 224, 0.3);
+        }
+
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: var(--white);
+            padding: 40px 0;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            margin: 0 8px;
+            transition: all 0.4s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--pastel-pink);
+            color: var(--dark-text);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .btn-secondary-custom {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--pastel-lavender);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--pastel-pink), var(--pastel-purple));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--pastel-pink);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Ricci F.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">Education</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 hero-content">
+                    <h1 class="hero-title">Ricci Francoise Dubouzet</h1>
+                    <p class="hero-subtitle"><i class="fas fa-briefcase me-2"></i>HR Administrative Assistant | Quality Analyst</p>
+                    <p class="hero-description">
+                        Motivated Psychology graduate with practical experience in HR and Guidance through internships.
+                        Currently working as an HR Administrative Assistant, focusing on admin and employee support,
+                        and HR operations. Known for dedication, adaptability, and a strong eagerness to learn.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn-primary-custom">
+                            <i class="fas fa-paper-plane me-2"></i>Get In Touch
+                        </a>
+                        <a href="#experience" class="btn-secondary-custom">
+                            <i class="fas fa-arrow-down me-2"></i>View Experience
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-subtitle">Psychology Graduate | HR Professional</p>
+                    <p class="mb-4">
+                        I am a motivated Psychology graduate with hands-on experience in Human Resources and Guidance
+                        through internships. My journey has equipped me with valuable insights from quality analysis
+                        training and customer support roles.
+                    </p>
+                    <p class="mb-4">
+                        With four months of track training as a Quality Analyst at Foundever, I developed strong
+                        analytical skills and attention to detail. My experience in Customer and Technical Support
+                        has honed my communication and problem-solving abilities.
+                    </p>
+                    <p>
+                        I am seeking opportunities to further apply and expand my skills in a dynamic professional
+                        environment, bringing dedication, adaptability, and a commitment to excellence.
+                    </p>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="about-card">
+                        <h4 class="mb-4"><i class="fas fa-address-card me-2"></i>Contact Information</h4>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Phone</small>
+                                <p class="mb-0 fw-semibold">09094625297</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Email</small>
+                                <p class="mb-0 fw-semibold">francoisericci29@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Location</small>
+                                <p class="mb-0 fw-semibold">Riverdale Subdivision, Libertad, Butuan City, Agusan del Norte, Philippines</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Work Experience</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">My professional journey</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="timeline">
+                        <!-- Current Position -->
+                        <div class="timeline-item" data-aos="fade-up" data-aos-duration="800">
+                            <div class="timeline-card">
+                                <span class="timeline-date"><i class="fas fa-calendar-alt me-2"></i>Feb 2025 - Present</span>
+                                <h3 class="timeline-title">HR Administrative Assistant</h3>
+                                <p class="timeline-company"><i class="fas fa-building"></i>Customer Benefits Services Inc. | Mr. Diego V. Azuro</p>
+                                <ul class="mb-0">
+                                    <li>Maintained and updated employee 201 files, ensuring accuracy, confidentiality, and compliance</li>
+                                    <li>Supported off-boarding processes such as exit documentation</li>
+                                    <li>Created and designed HR-related materials (announcements, flyers, posters)</li>
+                                    <li>Processed HR documents including employment contracts and incident reports</li>
+                                    <li>Assisted in payroll preparation by compiling attendance and timekeeping records</li>
+                                    <li>Helped organize employee engagement activities</li>
+                                    <li>Ensured adherence to labor laws and HR compliance</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- CSR Position -->
+                        <div class="timeline-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                            <div class="timeline-card">
+                                <span class="timeline-date"><i class="fas fa-calendar-alt me-2"></i>Dec 2024 - Feb 2025</span>
+                                <h3 class="timeline-title">Customer Service Representative</h3>
+                                <p class="timeline-company"><i class="fas fa-building"></i>Customer Benefits Services Inc. | Mr. Diego V. Azuro</p>
+                                <ul class="mb-0">
+                                    <li>Addressed and resolved customer inquiries, complaints, or technical issues</li>
+                                    <li>Identified and resolved customer issues promptly to minimize churn</li>
+                                    <li>Managed difficult customer interactions with empathy and professionalism</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- QA Trainee -->
+                        <div class="timeline-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                            <div class="timeline-card">
+                                <span class="timeline-date"><i class="fas fa-calendar-alt me-2"></i>June 2024 - Oct 2024</span>
+                                <h3 class="timeline-title">Quality Analyst Track Trainee</h3>
+                                <p class="timeline-company"><i class="fas fa-building"></i>Foundever - Mabolo, Cebu City | Ms. Esperanza Tito</p>
+                                <ul class="mb-0">
+                                    <li>Conducted detailed analysis of agents' performance and customer service quality</li>
+                                    <li>Monitored customer interactions to ensure compliance with company standards</li>
+                                    <li>Collaborated with clients in meetings to review call evaluations</li>
+                                    <li>Issued incident reports to agents who failed to follow standard processes</li>
+                                    <li>Worked with teams to develop corrective action plans</li>
+                                    <li>Prepared reports on quality findings with actionable recommendations</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Technical Support -->
+                        <div class="timeline-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                            <div class="timeline-card">
+                                <span class="timeline-date"><i class="fas fa-calendar-alt me-2"></i>Nov 2023 - May 2024</span>
+                                <h3 class="timeline-title">Customer and Technical Support</h3>
+                                <p class="timeline-company"><i class="fas fa-building"></i>Foundever - Mabolo, Cebu City | Ms. Isobelle Karen Clitar</p>
+                                <ul class="mb-0">
+                                    <li>Handled inbound and outbound calls, delivering quality customer service</li>
+                                    <li>Identified and addressed customer issues related to accounts, billing, and technical concerns</li>
+                                    <li>Onboarded new customers, educating them on alarm security systems</li>
+                                    <li>Communicated empathetically with frustrated customers</li>
+                                    <li>Diagnosed and troubleshot issues related to alarm security devices</li>
+                                    <li>Maintained detailed records of troubleshooting procedures</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- HR Staff Intern -->
+                        <div class="timeline-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+                            <div class="timeline-card">
+                                <span class="timeline-date"><i class="fas fa-calendar-alt me-2"></i>Jan 2023 - April 2023</span>
+                                <h3 class="timeline-title">HR Staff Intern</h3>
+                                <p class="timeline-company"><i class="fas fa-building"></i>Jolly Management Solutions Inc. - Cebu City | Mr. Bejie De Leon</p>
+                                <ul class="mb-0">
+                                    <li>Registered and updated employee information on internal database</li>
+                                    <li>Handled phone calls and responded to emails on behalf of staff</li>
+                                    <li>Recruitment involvement: posting job ads, screening resumes, conducting interviews</li>
+                                    <li>Onboarding training: orientation (online and in person)</li>
+                                    <li>Organized employee files (File 201), sorted and delivered mail</li>
+                                    <li>Gathered payroll data: working hours, leaves, and bank accounts</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Guidance Intern -->
+                        <div class="timeline-item" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+                            <div class="timeline-card">
+                                <span class="timeline-date"><i class="fas fa-calendar-alt me-2"></i>Aug 2022 - Nov 2022</span>
+                                <h3 class="timeline-title">College Guidance Intern</h3>
+                                <p class="timeline-company"><i class="fas fa-building"></i>University of Cebu - METC (Maritime Campus) | Mrs. Fe Amoroto, RGC</p>
+                                <ul class="mb-0">
+                                    <li>Conducted face-to-face seminar (Study Habits Seminar)</li>
+                                    <li>Provided individual conferences with students based on referrals</li>
+                                    <li>Participated in room-to-room campaign (Mental Health Awareness)</li>
+                                    <li>Helped organize students' files</li>
+                                    <li>Participated in planning activities such as mental health exhibit</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">My Skills</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Professional competencies</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h5 class="skill-title">Communication</h5>
+                        <p class="text-muted small mb-0">Strong verbal and written skills</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="100">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h5 class="skill-title">Call Monitoring</h5>
+                        <p class="text-muted small mb-0">Quality evaluation expertise</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="200">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h5 class="skill-title">Root Cause Analysis</h5>
+                        <p class="text-muted small mb-0">Performance improvement</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="300">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h5 class="skill-title">Coaching</h5>
+                        <p class="text-muted small mb-0">Constructive feedback</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="400">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h5 class="skill-title">Compliance</h5>
+                        <p class="text-muted small mb-0">Auditing & standards adherence</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="500">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h5 class="skill-title">Time Management</h5>
+                        <p class="text-muted small mb-0">Multitasking proficiency</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="600">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5 class="skill-title">Team Collaboration</h5>
+                        <p class="text-muted small mb-0">Cross-functional teamwork</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="700">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h5 class="skill-title">Troubleshooting</h5>
+                        <p class="text-muted small mb-0">Technical problem-solving</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="800">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h5 class="skill-title">Customer Empathy</h5>
+                        <p class="text-muted small mb-0">Patient interactions</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="900">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h5 class="skill-title">SLA Management</h5>
+                        <p class="text-muted small mb-0">Adherence & tracking</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="1000">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h5 class="skill-title">Conflict Resolution</h5>
+                        <p class="text-muted small mb-0">Complaint handling</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="1100">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h5 class="skill-title">HR Operations</h5>
+                        <p class="text-muted small mb-0">Employee support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" data-aos="fade-up">Education</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Academic background</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-duration="800">
+                    <div class="education-card">
+                        <span class="education-year"><i class="fas fa-graduation-cap me-2"></i>2019 - 2023</span>
+                        <h3 class="education-degree">Bachelor of Arts in Psychology</h3>
+                        <p class="education-school">
+                            <i class="fas fa-university me-2"></i>University of Cebu - Main Campus
+                            <br><small>Sanciangko St., Cebu City</small>
+                        </p>
+                        <div class="education-award">
+                            <i class="fas fa-award"></i>Academic Excellence Award - With Third Honors
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+                    <div class="education-card">
+                        <span class="education-year"><i class="fas fa-graduation-cap me-2"></i>2017 - 2019</span>
+                        <h3 class="education-degree">Senior High School</h3>
+                        <p class="education-school">
+                            <i class="fas fa-school me-2"></i>Bulacao Community High School
+                            <br><small>Cabancalan 1, Bulacao, Cebu City</small>
+                        </p>
+                        <p class="mb-3"><strong>Track:</strong> Technical and Vocational Livelihood<br>(Bread & Pastry and Cookery)</p>
+                        <div class="education-award">
+                            <i class="fas fa-medal"></i>With Honors
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-duration="800">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="section-subtitle">Let's connect and discuss opportunities</p>
+                    <p class="mb-4">
+                        I'm always open to discussing new opportunities, collaborations, or just having a friendly chat.
+                        Feel free to reach out through any of the following channels or use the contact form.
+                    </p>
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="contact-icon me-3">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Email</h6>
+                                <a href="mailto:francoisericci29@gmail.com" class="text-decoration-none">francoisericci29@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="contact-icon me-3">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Phone</h6>
+                                <a href="tel:09094625297" class="text-decoration-none">09094625297</a>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="contact-icon me-3">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Location</h6>
+                                <span>Butuan City, Agusan del Norte, Philippines</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+                    <div class="contact-form">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" class="form-control" placeholder="Enter your name">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="Enter your email">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-control" placeholder="Enter subject">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="5" placeholder="Your message..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary-custom w-100">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0">&copy; 2025 Ricci Francoise Dubouzet. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="social-links">
+                        <a href="mailto:francoisericci29@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation Library JS CDN -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 100,
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handling
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
